@@ -14,7 +14,7 @@ public class ContractorService {
 	}
 
 	public List<Contractor> search(String category) {
-		return repository.findByCategory(category);
+		return repository.findByCategory(category == null ? null : category.trim());
 	}
 
 }
