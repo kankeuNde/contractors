@@ -44,6 +44,17 @@ class ContractorServiceTests {
 	}
 
 	@Test
+	void searchTrimsCategoryBeforeQueryingRepository() {
+		List<Contractor> plumbers = List.of(
+				new Contractor(1L, "Plomberie Tremblay", "plumbing", "Montreal"),
+				new Contractor(3L, "Rive-Sud Plumbing", "plumbing", "Longueuil"));
+		when(repository.findByCategory("plumbing")).thenReturn(plumbers);
+
+		assertThat(service.search("  plumbing  ")).isEqualTo(plumbers);
+		verify(repository).findByCategory("plumbing");
+	}
+
+	@Test
 	void searchReturnsEmptyListWhenRepositoryFindsNothing() {
 		when(repository.findByCategory("roofing")).thenReturn(List.of());
 
